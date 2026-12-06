@@ -48,6 +48,7 @@ def search_destination_info(
 
     try:
         from ddgs import DDGS
+        from ddgs.exceptions import DDGSException
 
         with DDGS() as ddgs:
             results = ddgs.text(query, max_results=max_results) or []
@@ -56,7 +57,7 @@ def search_destination_info(
                 body = (item.get("body") or "").strip()
                 if title or body:
                     notes.append(f"{title}: {body}")
-    except (ImportError, OSError, RuntimeError, ValueError) as exc:
+    except (DDGSException, ImportError, OSError, RuntimeError, ValueError) as exc:
         logger.debug("DuckDuckGo search unavailable for %s: %s", destination, exc)
 
     if not notes:
