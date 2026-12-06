@@ -1,0 +1,14 @@
+[
+  {"id": "case_01", "origin": "Lucknow", "destination": "Manali", "days": 4, "travelers": 2, "budget": 18000, "currency": "INR", "interests": ["nature", "cafes", "adventure"]},
+  {"id": "case_02", "origin": "Delhi", "destination": "Jaipur", "days": 3, "travelers": 2, "budget": 12000, "currency": "INR", "interests": ["history", "street food"]},
+  {"id": "case_03", "origin": "Mumbai", "destination": "Goa", "days": 4, "travelers": 3, "budget": 24000, "currency": "INR", "interests": ["beaches", "nightlife", "seafood"]},
+  {"id": "case_04", "origin": "Bengaluru", "destination": "Coorg", "days": 2, "travelers": 2, "budget": 9000, "currency": "INR", "interests": ["coffee", "waterfalls"]},
+  {"id": "case_05", "origin": "Lucknow", "destination": "Rishikesh", "days": 3, "travelers": 1, "budget": 8000, "currency": "INR", "interests": ["rafting", "yoga", "cafes"]},
+  {"id": "case_06", "origin": "Kolkata", "destination": "Darjeeling", "days": 4, "travelers": 2, "budget": 16000, "currency": "INR", "interests": ["tea gardens", "mountains"]},
+  {"id": "case_07", "origin": "Delhi", "destination": "Bangkok", "days": 4, "travelers": 2, "budget": 600, "currency": "USD", "interests": ["markets", "temples", "street food"]},
+  {"id": "case_08", "origin": "Mumbai", "destination": "Bali", "days": 5, "travelers": 2, "budget": 850, "currency": "USD", "interests": ["beaches", "culture", "cafes"]},
+  {"id": "case_09", "origin": "London", "destination": "Lisbon", "days": 3, "travelers": 1, "budget": 420, "currency": "EUR", "interests": ["architecture", "food", "museums"]},
+  {"id": "case_10", "origin": "New York", "destination": "Tokyo", "days": 5, "travelers": 2, "budget": 1400, "currency": "USD", "interests": ["anime", "ramen", "shrines"]},
+  {"id": "case_11", "origin": "Dehradun", "destination": "Udaipur", "days": 3, "travelers": 2, "budget": 14000, "currency": "INR", "interests": ["lakes", "palaces", "photography"]},
+  {"id": "case_12", "origin": "Hyderabad", "destination": "Hampi", "days": 2, "travelers": 2, "budget": 7500, "currency": "INR", "interests": ["ruins", "bouldering", "sunsets"]}
+]
