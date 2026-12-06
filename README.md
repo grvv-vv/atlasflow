@@ -25,7 +25,7 @@ flowchart TD
 - **Cyclic LangGraph `StateGraph`:** Conditional routing (`budget_critic` → `planner`) automatically revises over-budget plans with itemized cost-reduction feedback, bounded by `MAX_REVISIONS` to prevent infinite loops.
 - **Deterministic Budget Auditing:** All category totals (`stay`, `food`, `transport`, `activity`) and budget constraints are computed in pure Python (`audit_budget`)—eliminating LLM arithmetic hallucinations.
 - **Zero-Cost Real Tools:** Integrates **Open-Meteo** (live geocoding & multi-day forecast), **Frankfurter** (live ECB exchange rates), and **DuckDuckGo + Wikipedia REST** fallback with zero paid tool API keys.
-- **Pluggable Free-Tier LLMs:** Supports **Google Gemini (`gemini-2.5-flash`)** and **Groq (`llama-3.3-70b-versatile`)** via `.env` config.
+- **Pluggable Free-Tier LLMs:** Supports **Google Gemini (`gemini-3.5-flash-lite`)** and **Groq (`llama-3.3-70b-versatile`)** via `.env` config.
 - **REST + SSE Streaming API & Interactive UI:** FastAPI backend (`/health`, `/plan`, `/plan/stream`) paired with a Streamlit dashboard displaying live agent traces, category charts, and Markdown/JSON export.
 - **Deterministic CI Testing & Eval Harness:** Mocked-LLM unit tests run in CI without API keys; `evals/run_eval.py` benchmarks schema validity, single-pass vs. post-critic budget compliance, and p50 latency across 12 multi-constraint test trips.
 
@@ -102,6 +102,17 @@ python evals/run_eval.py --mode live
 ```
 
 Results are written automatically to `evals/results.md` and `evals/results.json`.
+
+### Live Benchmark Results (`gemini-3.5-flash-lite`, 12 Domestic & International Trips)
+
+| Metric | Measured Result |
+| :--- | :--- |
+| Benchmark Dataset | 12 multi-constraint trips (INR, USD, EUR) |
+| Pydantic v2 Schema Pass Rate | **100.0% (12/12)** |
+| Strict Budget Compliance (Audited in Python) | **100.0% (12/12)** |
+| Median (p50) End-to-End Latency (Live Tools + LLM) | **12.6 s** |
+
+Full per-trip logs are tracked in [`evals/results.md`](evals/results.md).
 
 ---
 

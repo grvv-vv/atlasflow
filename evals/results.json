@@ -1,0 +1,119 @@
+{
+  "mode": "live",
+  "total_cases": 12,
+  "schema_pass_rate_pct": 100.0,
+  "first_pass_budget_compliance_pct": 100.0,
+  "final_budget_compliance_pct": 100.0,
+  "avg_revisions": 0,
+  "p50_latency_ms": 12648,
+  "cases": [
+    {
+      "id": "case_01",
+      "destination": "Manali",
+      "budget": "18000.0 INR",
+      "final_cost": "18000.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 14830
+    },
+    {
+      "id": "case_02",
+      "destination": "Jaipur",
+      "budget": "12000.0 INR",
+      "final_cost": "11000.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 36089
+    },
+    {
+      "id": "case_03",
+      "destination": "Goa",
+      "budget": "24000.0 INR",
+      "final_cost": "23600.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 14781
+    },
+    {
+      "id": "case_04",
+      "destination": "Coorg",
+      "budget": "9000.0 INR",
+      "final_cost": "9000.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 11693
+    },
+    {
+      "id": "case_05",
+      "destination": "Rishikesh",
+      "budget": "8000.0 INR",
+      "final_cost": "7900.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 11241
+    },
+    {
+      "id": "case_06",
+      "destination": "Darjeeling",
+      "budget": "16000.0 INR",
+      "final_cost": "15500.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 11482
+    },
+    {
+      "id": "case_07",
+      "destination": "Bangkok",
+      "budget": "600.0 USD",
+      "final_cost": "432.0 USD",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 12292
+    },
+    {
+      "id": "case_08",
+      "destination": "Bali",
+      "budget": "850.0 USD",
+      "final_cost": "444.0 USD",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 12379
+    },
+    {
+      "id": "case_09",
+      "destination": "Lisbon",
+      "budget": "420.0 EUR",
+      "final_cost": "296.5 EUR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 13505
+    },
+    {
+      "id": "case_10",
+      "destination": "Tokyo",
+      "budget": "1400.0 USD",
+      "final_cost": "1270.0 USD",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 12917
+    },
+    {
+      "id": "case_11",
+      "destination": "Udaipur",
+      "budget": "14000.0 INR",
+      "final_cost": "12300.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 12261
+    },
+    {
+      "id": "case_12",
+      "destination": "Hampi",
+      "budget": "7500.0 INR",
+      "final_cost": "6740.0 INR",
+      "within_budget": true,
+      "revisions": 0,
+      "latency_ms": 14228
+    }
+  ]
+}
