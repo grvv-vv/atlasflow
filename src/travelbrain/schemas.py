@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 ActivityCategory = Literal["stay", "food", "transport", "activity", "misc"]
 TimeSlot = Literal["morning", "afternoon", "evening", "stay"]
@@ -65,14 +65,29 @@ class ItineraryPlan(BaseModel):
     days: list[DayPlan] = Field(..., min_length=1)
     packing_and_local_tips: list[str] = Field(default_factory=list)
 
+    @field_validator("currency", mode="before")
+    @classmethod
+    def normalize_plan_currency(cls, value: str) -> str:
+        return value.strip().upper() if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def validate_sequential_days(self) -> ItineraryPlan:
+        numbers = [d.day_number for d in self.days]
+        expected = list(range(1, len(self.days) + 1))
+        if numbers != expected:
+            raise ValueError(f"Day numbers must be strictly sequential {expected}, got {numbers}.")
+        return self
+
 
 class BudgetReport(BaseModel):
-    """Deterministic Python budget audit produced by the Budget Critic Agent."""
+    """Deterministic Python budget & feasibility audit produced by the Budget Critic Agent."""
 
     currency: str
     user_budget: float
     total_estimated_cost: float
     is_within_budget: bool
+    is_feasible: bool = True
+    feasibility_issues: list[str] = Field(default_factory=list)
     over_by: float = Field(default=0.0, ge=0.0)
     category_breakdown: dict[str, float] = Field(default_factory=dict)
     feedback: str = Field(default="")

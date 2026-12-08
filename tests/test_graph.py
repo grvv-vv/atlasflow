@@ -173,3 +173,63 @@ def test_graph_stops_at_max_revisions_without_infinite_loop():
     # Initial attempt + 2 revisions = 3 planner calls total
     assert fake_llm.calls == 3
     assert result["budget_report"].is_within_budget is False
+
+
+def test_budget_critic_rejects_day_count_currency_and_zero_cost_cheats():
+    req = _sample_request(budget=15000.0)
+
+    # 1-day plan for a 2-day request -> rejected
+    one_day = ItineraryPlan(
+        destination="Manali",
+        currency="INR",
+        summary="Too short",
+        days=[
+            DayPlan(
+                day_number=1,
+                theme="Only Day 1",
+                activities=[
+                    ActivityItem(time_slot="stay", title="Hotel", description="1 night", estimated_cost=3000, category="stay")
+                ],
+            )
+        ],
+    )
+    rep_days = audit_budget(req, one_day)
+    assert rep_days.is_within_budget is False
+    assert rep_days.is_feasible is False
+    assert any("Day-count mismatch" in msg for msg in rep_days.feasibility_issues)
+
+    # USD plan for an INR request -> rejected
+    usd_plan = _make_plan(stay_cost=200, food_cost=50, activity_cost=50).model_copy(update={"currency": "USD"})
+    rep_fx = audit_budget(req, usd_plan)
+    assert rep_fx.is_within_budget is False
+    assert any("Currency mismatch" in msg for msg in rep_fx.feasibility_issues)
+
+    # Zero-cost cheat -> rejected
+    free_plan = _make_plan(stay_cost=0, food_cost=0, activity_cost=0)
+    rep_free = audit_budget(req, free_plan)
+    assert rep_free.is_within_budget is False
+    assert any("zero-cost" in msg.lower() for msg in rep_free.feasibility_issues)
+
+
+def test_itinerary_plan_rejects_duplicate_day_numbers():
+    import pytest
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError):
+        ItineraryPlan(
+            destination="Manali",
+            currency="INR",
+            summary="Duplicate day numbers",
+            days=[
+                DayPlan(
+                    day_number=1,
+                    theme="Day 1",
+                    activities=[ActivityItem(time_slot="stay", title="Stay", description="Night", estimated_cost=2000, category="stay")],
+                ),
+                DayPlan(
+                    day_number=1,
+                    theme="Duplicate Day 1",
+                    activities=[ActivityItem(time_slot="stay", title="Stay", description="Night", estimated_cost=2000, category="stay")],
+                ),
+            ],
+        )

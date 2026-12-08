@@ -1,8 +1,9 @@
-"""Research Agent node: gathers live weather, FX rate, and destination snippets."""
+"""Research Agent node: concurrently gathers live weather, FX rate, and destination snippets."""
 
 from __future__ import annotations
 
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 from travelbrain.schemas import CurrencyRate, WeatherForecast
 from travelbrain.state import TravelState
@@ -16,15 +17,20 @@ def make_researcher_node(
     currency_fn: Callable[..., CurrencyRate] = convert_currency,
     search_fn: Callable[..., list[str]] = search_destination_info,
 ):
-    """Create the Researcher node with injectable tool functions for clean testing."""
+    """Create the Researcher node executing external tools in parallel for lower latency."""
 
     def researcher_node(state: TravelState) -> dict:
         req = state["request"]
         trace = list(state.get("agent_trace") or [])
 
-        weather = weather_fn(req.destination, days=req.days)
-        fx_to_usd = currency_fn(req.budget, req.currency, "USD")
-        notes = search_fn(req.destination, interests=req.interests)
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            f_weather = pool.submit(weather_fn, req.destination, days=req.days)
+            f_fx = pool.submit(currency_fn, req.budget, req.currency, "USD")
+            f_search = pool.submit(search_fn, req.destination, interests=req.interests)
+
+            weather = f_weather.result()
+            fx_to_usd = f_fx.result()
+            notes = f_search.result()
 
         weather_status = (
             f"{len(weather.daily_summaries)} forecast days"
@@ -37,7 +43,7 @@ def make_researcher_node(
             else "FX unavailable"
         )
         trace.append(
-            f"ResearchAgent: gathered {len(notes)} travel snippets, {weather_status}, {fx_status}."
+            f"ResearchAgent (parallel): gathered {len(notes)} travel snippets, {weather_status}, {fx_status}."
         )
 
         return {

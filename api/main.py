@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import time
 from collections.abc import Generator
 from typing import Annotated, Any
@@ -21,6 +22,8 @@ from travelbrain.schemas import (
     TripRequest,
     WeatherForecast,
 )
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="TravelBrain Multi-Agent AI API",
@@ -84,7 +87,11 @@ def create_trip_plan(
     try:
         result = graph.invoke(initial_state)
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Agent execution failed: {exc}") from exc
+        logger.exception("TravelBrain graph execution failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Trip planning workflow failed. Verify LLM configuration and retry.",
+        ) from exc
 
     elapsed_ms = int((time.perf_counter() - started) * 1000)
     return PlanResponse(
