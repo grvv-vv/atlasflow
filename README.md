@@ -1,5 +1,6 @@
 # AtlasFlow — Multi-Agent AI Travel Planner
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-atlasflow--ai.streamlit.app-FF4B4B?logo=streamlit&logoColor=white)](https://atlasflow-ai.streamlit.app/)
 [![CI](https://github.com/grvv-vv/atlasflow/actions/workflows/ci.yml/badge.svg)](https://github.com/grvv-vv/atlasflow/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
 ![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-green)
