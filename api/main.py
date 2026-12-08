@@ -26,9 +26,9 @@ from travelbrain.schemas import (
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="TravelBrain Multi-Agent AI API",
-    version="0.1.0",
-    description="LangGraph multi-agent travel planner with live tools and deterministic budget critic loop.",
+    title="AtlasFlow Multi-Agent AI API",
+    version="0.2.0",
+    description="LangGraph multi-agent travel planner with parallel live tools and deterministic budget & feasibility critic loop.",
 )
 
 app.add_middleware(
@@ -64,7 +64,7 @@ def health_check() -> dict[str, str]:
     settings = get_settings()
     return {
         "status": "ok",
-        "service": "travelbrain-api",
+        "service": "atlasflow-api",
         "llm_provider": settings.llm_provider,
     }
 
@@ -87,7 +87,7 @@ def create_trip_plan(
     try:
         result = graph.invoke(initial_state)
     except Exception as exc:
-        logger.exception("TravelBrain graph execution failed")
+        logger.exception("AtlasFlow graph execution failed")
         raise HTTPException(
             status_code=500,
             detail="Trip planning workflow failed. Verify LLM configuration and retry.",

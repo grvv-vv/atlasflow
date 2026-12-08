@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "travelbrain"
-version = "0.1.0"
-description = "Multi-Agent AI Travel Planner powered by LangGraph, Pydantic v2, FastAPI, and live external tools"
+name = "atlasflow"
+version = "0.2.0"
+description = "AtlasFlow — Multi-Agent AI Travel Planner powered by LangGraph, Pydantic v2, FastAPI, and parallel live tools"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.7.0",

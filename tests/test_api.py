@@ -25,7 +25,7 @@ def test_openapi_registers_core_endpoints():
 def test_health_endpoint_returns_ok():
     data = health_check()
     assert data["status"] == "ok"
-    assert data["service"] == "travelbrain-api"
+    assert data["service"] == "atlasflow-api"
 
 
 def test_plan_endpoint_executes_multi_agent_graph_and_returns_valid_json():

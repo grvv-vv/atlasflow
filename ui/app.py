@@ -1,4 +1,4 @@
-"""Streamlit interactive dashboard for TravelBrain Multi-Agent AI Planner."""
+"""Streamlit interactive dashboard for AtlasFlow Multi-Agent AI Planner."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from travelbrain.schemas import (
 )
 
 st.set_page_config(
-    page_title="TravelBrain — Multi-Agent AI Planner",
+    page_title="AtlasFlow — Multi-Agent AI Planner",
     page_icon="🧭",
     layout="wide",
 )
@@ -111,7 +111,7 @@ def _build_demo_response(req: TripRequest) -> dict:
 
 def _plan_to_markdown(plan: ItineraryPlan, report) -> str:
     lines = [
-        f"# TravelBrain Itinerary: {plan.destination}",
+        f"# AtlasFlow Itinerary: {plan.destination}",
         "",
         plan.summary,
         "",
@@ -133,8 +133,8 @@ def _plan_to_markdown(plan: ItineraryPlan, report) -> str:
     return "\n".join(lines)
 
 
-st.title("TravelBrain — Multi-Agent AI Travel Planner")
-st.caption("Powered by LangGraph (Researcher → Planner → Deterministic Budget Critic Loop) + Live Weather & FX Tools")
+st.title("AtlasFlow — Multi-Agent AI Travel Planner")
+st.caption("Powered by LangGraph (Parallel Researcher → Structured Planner → Deterministic Budget & Feasibility Critic Loop)")
 
 with st.sidebar:
     st.header("Trip Preferences")
@@ -171,7 +171,7 @@ if run_clicked:
         interests=interests or ["sightseeing"],
     )
 
-    with st.spinner("Running TravelBrain multi-agent workflow..."):
+    with st.spinner("Running AtlasFlow multi-agent workflow..."):
         started = time.perf_counter()
         try:
             if mode == "Offline UI Demo (No API Key)":
@@ -242,14 +242,14 @@ if run_clicked:
         st.download_button(
             "Download Markdown Plan",
             data=md_text,
-            file_name=f"travelbrain_{plan.destination.lower().replace(' ', '_')}.md",
+            file_name=f"atlasflow_{plan.destination.lower().replace(' ', '_')}.md",
             mime="text/markdown",
             use_container_width=True,
         )
         st.download_button(
             "Download Structured JSON",
             data=json.dumps({"plan": plan.model_dump(), "budget_report": report.model_dump()}, indent=2),
-            file_name=f"travelbrain_{plan.destination.lower().replace(' ', '_')}.json",
+            file_name=f"atlasflow_{plan.destination.lower().replace(' ', '_')}.json",
             mime="application/json",
             use_container_width=True,
         )

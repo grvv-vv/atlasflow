@@ -1,12 +1,12 @@
-# TravelBrain — Multi-Agent AI Travel Planner
+# AtlasFlow — Multi-Agent AI Travel Planner
 
-[![CI](https://github.com/grvv-vv/travelbrain-multi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/grvv-vv/travelbrain-multi-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/grvv-vv/atlasflow/actions/workflows/ci.yml/badge.svg)](https://github.com/grvv-vv/atlasflow/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
 ![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-green)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Docker](https://img.shields.io/badge/Container-Docker-2496ED)
 
-**TravelBrain** is a production-style, multi-agent AI travel planning system built with **LangGraph**, **Pydantic v2**, **FastAPI**, and **Streamlit**. Instead of relying on single-pass LLM guesses, specialized agents fetch live weather, live currency exchange rates, and real destination info, draft a strict JSON itinerary, and validate total spend using **deterministic Python arithmetic** inside a **cyclic self-correction loop**.
+**AtlasFlow** is a production-style, multi-agent AI travel planning system built with **LangGraph**, **Pydantic v2**, **FastAPI**, and **Streamlit**. Instead of relying on single-pass LLM guesses, specialized agents fetch live weather, live currency exchange rates, and real destination info **in parallel**, draft a strict JSON itinerary, and validate total spend plus structural feasibility (day-count, currency, anti-zero-cost) using **deterministic Python arithmetic** inside a **cyclic self-correction loop**.
 
 ---
 
@@ -34,8 +34,8 @@ flowchart TD
 ## Quickstart (Local)
 
 ```bash
-git clone https://github.com/grvv-vv/travelbrain-multi-agent.git
-cd travelbrain-multi-agent
+git clone https://github.com/grvv-vv/atlasflow.git
+cd atlasflow
 
 python -m venv .venv
 # Windows PowerShell:
@@ -119,7 +119,7 @@ Full per-trip logs are tracked in [`evals/results.md`](evals/results.md).
 ## Project Structure
 
 ```text
-travelbrain-multi-agent/
+atlasflow/
 ├── src/travelbrain/
 │   ├── config.py                  # Env loader + Gemini/Groq provider factory
 │   ├── schemas.py                 # Strict Pydantic v2 contracts
