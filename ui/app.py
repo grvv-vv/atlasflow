@@ -4,7 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
+from pathlib import Path
+
+ROOT_SRC = Path(__file__).resolve().parent.parent / "src"
+if str(ROOT_SRC) not in sys.path:
+    sys.path.insert(0, str(ROOT_SRC))
 
 import httpx
 import streamlit as st
@@ -141,10 +147,11 @@ with st.sidebar:
     interests_raw = st.text_input("Interests (comma-separated)", value="nature, cafes, adventure")
 
     st.divider()
+    has_live_key = bool(os.getenv("GEMINI_API_KEY", "").strip() or os.getenv("GROQ_API_KEY", "").strip())
     mode = st.radio(
         "Execution Mode",
         ["Live Gemini / Groq Agents", "FastAPI Backend", "Offline UI Demo (No API Key)"],
-        index=0,
+        index=0 if has_live_key else 2,
     )
     api_url = os.getenv("TRAVELBRAIN_API_URL", "http://localhost:8000")
     if mode == "FastAPI Backend":
